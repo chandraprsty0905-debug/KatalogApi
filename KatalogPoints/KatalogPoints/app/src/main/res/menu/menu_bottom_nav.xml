@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/nav_produk"
+        android:icon="@drawable/ic_nav_produk"
+        android:title="Produk" />
+    <item
+        android:id="@+id/nav_profil"
+        android:icon="@drawable/ic_nav_profil"
+        android:title="Profil" />
+    <item
+        android:id="@+id/nav_portofolio"
+        android:icon="@drawable/ic_nav_portofolio"
+        android:title="Portofolio" />
+</menu>

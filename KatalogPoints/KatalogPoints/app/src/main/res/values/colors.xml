@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="points_blue">#0D52DC</color>
+    <color name="points_yellow">#FFD600</color>
+    <color name="points_bg">#F9FAFB</color>
+    <color name="points_gray">#8A94A6</color>
+    <color name="points_placeholder">#C9D1DB</color>
+</resources>

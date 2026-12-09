@@ -1,0 +1,9 @@
+{
+  "namaPemesan": "Sari",
+  "produkId": 8,
+  "varianId": 11,
+  "warnaHex": "#1A1A1A",
+  "ukuran": [
+    { "ukuran": "M", "jumlah": 5 }
+  ]
+}

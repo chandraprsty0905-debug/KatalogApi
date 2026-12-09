@@ -1,0 +1,10 @@
+{
+  "namaPemesan": "Rudi",
+  "produkId": 1,
+  "varianId": 1,
+  "warnaHex": "#FFFFFF",
+  "ukuran": [
+    { "ukuran": "L", "jumlah": 250 },
+    { "ukuran": "XL", "jumlah": 150 }
+  ]
+}

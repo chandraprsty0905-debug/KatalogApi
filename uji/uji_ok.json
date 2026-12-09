@@ -1,0 +1,18 @@
+{
+  "namaPemesan": "Budi Santoso",
+  "produkId": 19,
+  "varianId": 35,
+  "warnaNama": "Biru",
+  "warnaHex": "#0D52DC",
+  "ukuran": [
+    { "ukuran": "M", "jumlah": 10 },
+    { "ukuran": "L", "jumlah": 14 }
+  ],
+  "spesifikasi": [
+    { "grup": "Kerah", "pilihan": "V-Neck" },
+    { "grup": "Kantong", "pilihan": "Tanpa" },
+    { "grup": "Lengan", "pilihan": "Pendek" },
+    { "grup": "Cutting", "pilihan": "Boxy Fit" }
+  ],
+  "catatan": "Sablon logo di dada kiri"
+}

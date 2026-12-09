@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/points_bg"
+    tools:context=".MainActivity">
+
+    <!-- Tempat halaman (fragment) tampil -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Navbar melayang: kartu putih membulat -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardNavbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="32dp"
+        app:cardElevation="12dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <!-- Menu 1: Beranda -->
+            <LinearLayout
+                android:id="@+id/navHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/capHome"
+                    android:layout_width="56dp"
+                    android:layout_height="32dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/icHome"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Beranda"
+                        android:src="@drawable/ic_nav_home" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Beranda"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Menu 2: Produk -->
+            <LinearLayout
+                android:id="@+id/navProduk"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/capProduk"
+                    android:layout_width="56dp"
+                    android:layout_height="32dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/icProduk"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Produk"
+                        android:src="@drawable/ic_nav_produk" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtProduk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Produk"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Menu 3: Profil -->
+            <LinearLayout
+                android:id="@+id/navProfil"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/capProfil"
+                    android:layout_width="56dp"
+                    android:layout_height="32dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/icProfil"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Profil"
+                        android:src="@drawable/ic_nav_profil" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtProfil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Profil"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Menu 4: Portofolio -->
+            <LinearLayout
+                android:id="@+id/navPortofolio"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/capPortofolio"
+                    android:layout_width="56dp"
+                    android:layout_height="32dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/icPortofolio"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Portofolio"
+                        android:src="@drawable/ic_nav_portofolio" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtPortofolio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Portofolio"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+
+    <!-- Tombol WhatsApp melayang, tepat di atas navbar -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/fabWa"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_above="@id/cardNavbar"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#25D366"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center"
+            android:contentDescription="Chat WhatsApp"
+            android:src="@drawable/ic_chat_putih" />
+    </com.google.android.material.card.MaterialCardView>
+</RelativeLayout>

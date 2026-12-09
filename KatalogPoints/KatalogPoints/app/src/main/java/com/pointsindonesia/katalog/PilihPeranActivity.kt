@@ -1,0 +1,54 @@
+package com.pointsindonesia.katalog
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.view.View
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+// Layar pilihan masuk: sebagai tamu atau sebagai admin
+class PilihPeranActivity : AppCompatActivity() {
+
+    companion object {
+        // Dipakai setelah Keluar: menghapus semua layar sebelumnya
+        fun bukaBaru(context: Context) {
+            val i = Intent(context, PilihPeranActivity::class.java)
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            context.startActivity(i)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+        setContentView(R.layout.activity_pilih_peran)
+
+        // ===== Inset status bar dan navigasi =====
+        val header = findViewById<View>(R.id.headerPeran)
+        val isi = findViewById<View>(R.id.isiPeran)
+        val atasAwal = header.paddingTop
+        val bawahAwal = isi.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById<View>(R.id.rootPeran)) { _, insets ->
+            val bar = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            header.setPadding(
+                header.paddingLeft, atasAwal + bar.top,
+                header.paddingRight, header.paddingBottom
+            )
+            isi.setPadding(isi.paddingLeft, isi.paddingTop, isi.paddingRight, bawahAwal + bar.bottom)
+            insets
+        }
+
+        findViewById<View>(R.id.btnPeranTamu).setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+        findViewById<View>(R.id.btnPeranAdmin).setOnClickListener {
+            LoginAdminActivity.buka(this)
+        }
+    }
+}

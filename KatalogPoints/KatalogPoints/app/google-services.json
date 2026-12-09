@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "196715075633",
+    "project_id": "katalog-points",
+    "storage_bucket": "katalog-points.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:196715075633:android:559c9bf4ab8c3ab1d91d10",
+        "android_client_info": {
+          "package_name": "com.pointsindonesia.katalog"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKiFeoeG4aRR5ad7esmEJL6d52UKJCVyE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
