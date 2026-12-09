@@ -1,0 +1,11 @@
+﻿=== BUKTI UJI OTOMATIS E3 & E2-SKENARIO-1 (KONDISI A) ===
+Waktu: 2026-12-09 11:41:55
+
+--- [E3] Pemindaian file sensitif (.pem/.key/.p12/*firebase*.json/*secret*) ---
+Jumlah file sensitif ditemukan: 0
+
+--- [E2 Skenario 1] Request GET /api/admin/pesanan TANPA token (3x via Laravel Kernel) ---
+
+Percobaan 1 -> HTTP 401 | {"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan 2 -> HTTP 401 | {"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan 3 -> HTTP 401 | {"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}

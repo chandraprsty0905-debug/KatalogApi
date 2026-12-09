@@ -30,10 +30,10 @@ Route::post('/pesanan', [PesananController::class, 'simpan'])
 
 Route::get('/pesanan/{kode}', [PesananController::class, 'tampil'])
     ->where('kode', 'PI-[0-9]{8}-[A-Za-z0-9]{6}')
-    ->middleware('throttle:60,1');
+    ->middleware('throttle:15,1');
 
 Route::get('/riwayat-pesanan', [PesananController::class, 'riwayat'])
-    ->middleware('throttle:60,1');
+    ->middleware('throttle:15,1');
 
 // ===== Admin (butuh token Firebase) =====
 Route::middleware(['throttle:60,1', 'admin.firebase'])

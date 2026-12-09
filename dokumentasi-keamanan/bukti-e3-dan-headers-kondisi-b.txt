@@ -1,0 +1,11 @@
+﻿=== BUKTI UJI OTOMATIS KONDISI B (SECURITY HEADERS, E2-ADMIN, E3) ===
+Waktu: 2026-12-09 12:42:59
+
+--- [E3] Pemindaian file sensitif ulang ---
+Jumlah file sensitif ditemukan: 0
+
+--- [E2 + Security Headers] Request GET /api/admin/pesanan TANPA token (3x via Laravel Kernel) ---
+
+Percobaan 1 -> HTTP 401 | X-Content-Type-Options=nosniff | X-Frame-Options=DENY | Cache-Control=max-age=0, must-revalidate, no-cache, no-store, private | Body={"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan 2 -> HTTP 401 | X-Content-Type-Options=nosniff | X-Frame-Options=DENY | Cache-Control=max-age=0, must-revalidate, no-cache, no-store, private | Body={"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan 3 -> HTTP 401 | X-Content-Type-Options=nosniff | X-Frame-Options=DENY | Cache-Control=max-age=0, must-revalidate, no-cache, no-store, private | Body={"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}

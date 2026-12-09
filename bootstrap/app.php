@@ -18,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.firebase' => \App\Http\Middleware\AdminFirebase::class,
         ]);
+
+        // Security headers pada seluruh respons /api/...
+        $middleware->api(append: [
+            \App\Http\Middleware\SecurityHeaders::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Semua error di alamat /api/... dijawab dengan JSON, bukan halaman HTML

@@ -1,0 +1,27 @@
+﻿=== BUKTI UJI EKSPERIMEN E2 (KONDISI A) ===
+Waktu: 2026-12-09 12:30:17
+Target: http://localhost/KatalogApi/public/api
+
+--- Skenario 1: Akses /admin/pesanan TANPA token (3x percobaan) ---
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Perlu login admin.","kode":"belum_login"}
+
+--- Skenario 2: Akses /admin/pesanan dengan TOKEN PALSU (3x percobaan) ---
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Token tidak valid atau sudah kedaluwarsa.","kode":"token_salah"}
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Token tidak valid atau sudah kedaluwarsa.","kode":"token_salah"}
+Percobaan The remote server returned an error: (401) Unauthorized. -> HTTP 401 | 
+{"status":"error","pesan":"Token tidak valid atau sudah kedaluwarsa.","kode":"token_salah"}
+
+--- Skenario 3: Uji BOLA GET /pesanan/{kode} tanpa kepemilikan (3x percobaan) ---
+Percobaan 1 -> HTTP 200 | 
+{"status":"ok","data":{"kode":"PI-20261208-WYLZHC","status":"baru","namaPemesan":"chandra","layanan":"Kaos Sablon","produk":"Kaos + Sablon","varian":"Lengan Pendek 24s","tipe":"standar","warnaNama":"Putih","warnaHex":"#FFFFFF","jumlahTotal":5,"hargaSatuan":83000,"totalEstimasi":415000,"keteranganHarga":"normal","catatan":"[SABLON] Nama: Dada kiri | Logo: Dada kanan\nDaftar nama dikirim via CSV lewat chat WhatsApp.\nFile logo/gambar dikirim lewat chat WhatsApp.","ukuran":[{"ukuran":"S","jumlah":1},{"ukuran":"M","jumlah":1},{"ukuran":"L","jumlah":1},{"ukuran":"XL","jumlah":1},{"ukuran":"Anak","jumlah":1}],"spesifikasi":[],"dibuat":"2026-12-08T11:35:59+00:00"}}
+Percobaan 2 -> HTTP 200 | 
+{"status":"ok","data":{"kode":"PI-20261208-WYLZHC","status":"baru","namaPemesan":"chandra","layanan":"Kaos Sablon","produk":"Kaos + Sablon","varian":"Lengan Pendek 24s","tipe":"standar","warnaNama":"Putih","warnaHex":"#FFFFFF","jumlahTotal":5,"hargaSatuan":83000,"totalEstimasi":415000,"keteranganHarga":"normal","catatan":"[SABLON] Nama: Dada kiri | Logo: Dada kanan\nDaftar nama dikirim via CSV lewat chat WhatsApp.\nFile logo/gambar dikirim lewat chat WhatsApp.","ukuran":[{"ukuran":"S","jumlah":1},{"ukuran":"M","jumlah":1},{"ukuran":"L","jumlah":1},{"ukuran":"XL","jumlah":1},{"ukuran":"Anak","jumlah":1}],"spesifikasi":[],"dibuat":"2026-12-08T11:35:59+00:00"}}
+Percobaan 3 -> HTTP 200 | 
+{"status":"ok","data":{"kode":"PI-20261208-WYLZHC","status":"baru","namaPemesan":"chandra","layanan":"Kaos Sablon","produk":"Kaos + Sablon","varian":"Lengan Pendek 24s","tipe":"standar","warnaNama":"Putih","warnaHex":"#FFFFFF","jumlahTotal":5,"hargaSatuan":83000,"totalEstimasi":415000,"keteranganHarga":"normal","catatan":"[SABLON] Nama: Dada kiri | Logo: Dada kanan\nDaftar nama dikirim via CSV lewat chat WhatsApp.\nFile logo/gambar dikirim lewat chat WhatsApp.","ukuran":[{"ukuran":"S","jumlah":1},{"ukuran":"M","jumlah":1},{"ukuran":"L","jumlah":1},{"ukuran":"XL","jumlah":1},{"ukuran":"Anak","jumlah":1}],"spesifikasi":[],"dibuat":"2026-12-08T11:35:59+00:00"}}
