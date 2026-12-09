@@ -1,33 +1,33 @@
 ﻿=== BUKTI UJI EKSPERIMEN KONDISI B ===
-Waktu: 2026-12-09 12:50:56
-Target: https://localhost/KatalogApi/public/api
+Waktu: 2026-12-09 12:53:15
+Target HTTPS aktif: https://localhost/KatalogApi/public/api
 
 --- 1. Cek Security Headers & E2 Admin Tanpa Token (3x) ---
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
+Percobaan 1 -> HTTP/1.1 401 Unauthorized | X-Content-Type-Options: nosniff | X-Frame-Options: DENY | X-Powered-By=''
+Percobaan 2 -> HTTP/1.1 401 Unauthorized | X-Content-Type-Options: nosniff | X-Frame-Options: DENY | X-Powered-By=''
+Percobaan 3 -> HTTP/1.1 401 Unauthorized | X-Content-Type-Options: nosniff | X-Frame-Options: DENY | X-Powered-By=''
 
 --- 2. Cek E2 Admin Token Palsu (3x) ---
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Percobaan The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
+Percobaan 1 -> HTTP/1.1 401 Unauthorized
+Percobaan 2 -> HTTP/1.1 401 Unauthorized
+Percobaan 3 -> HTTP/1.1 401 Unauthorized
 
 --- 3. Cek Rate Limiting Anti-Enumerasi GET /pesanan/{kode} (throttle:15,1) ---
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
-Request The underlying connection was closed: An unexpected error occurred on a send. -> ERROR: The underlying connection was closed: An unexpected error occurred on a send.
+Request 1 -> HTTP 200
+Request 2 -> HTTP 200
+Request 3 -> HTTP 200
+Request 4 -> HTTP 200
+Request 5 -> HTTP 200
+Request 6 -> HTTP 200
+Request 7 -> HTTP 200
+Request 8 -> HTTP 200
+Request 9 -> HTTP 200
+Request 10 -> HTTP 429
+Request 11 -> HTTP 429
+Request 12 -> HTTP 429
+Request 13 -> HTTP 429
+Request 14 -> HTTP 429
+Request 15 -> HTTP 429
+Request 16 -> HTTP 429
+Request 17 -> HTTP 429
+Request 18 -> HTTP 429
