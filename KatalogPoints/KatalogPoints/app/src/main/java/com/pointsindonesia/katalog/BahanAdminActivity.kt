@@ -7,11 +7,10 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.text.InputType
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -352,81 +351,98 @@ class BahanAdminActivity : AppCompatActivity() {
     // FORM TAMBAH / EDIT BAHAN DAN HARGA
 
     private data class BarisEditor(
+        val root: View,
+        val tvNomor: TextView,
+        val tvJudul: TextView,
+        val btnHapus: View,
         val min: EditText,
         val max: EditText,
         val harga: EditText
     )
 
-    private fun buatInput(
-        hintText: String,
-        nilai: String = "",
-        tipe: Int = InputType.TYPE_CLASS_NUMBER
-    ): EditText {
-        return EditText(this).apply {
-            hint = hintText
-            setSingleLine(true)
-            inputType = tipe
-            setText(nilai)
-            textSize = 13f
-            setPadding(dp(8), 0, dp(4), 0)
-        }
-    }
-
     private fun dialogSimpanVarian(varian: VarianAdmin?) {
         if (sedangProses) return
 
-        val isi = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(8), dp(20), dp(12))
-        }
+        val tampilan = LayoutInflater.from(this).inflate(R.layout.dialog_simpan_varian, null)
+        val tvJudulDialog = tampilan.findViewById<TextView>(R.id.tvDialogVarianJudul)
+        val tvSubDialog = tampilan.findViewById<TextView>(R.id.tvDialogVarianSub)
+        val btnTutup = tampilan.findViewById<View>(R.id.btnTutupDialogVarian)
+        val scroll = tampilan.findViewById<ScrollView>(R.id.scrollSimpanVarian)
+        val inputNama = tampilan.findViewById<EditText>(R.id.edtNamaVarian)
+        val tvJumlahTingkat = tampilan.findViewById<TextView>(R.id.tvJumlahTingkat)
+        val wadahBaris = tampilan.findViewById<LinearLayout>(R.id.wadahBarisTingkat)
+        val btnTambahTingkat = tampilan.findViewById<MaterialButton>(R.id.btnTambahTingkat)
+        val tvGalatDialog = tampilan.findViewById<TextView>(R.id.tvGalatDialogVarian)
+        val btnSimpan = tampilan.findViewById<MaterialButton>(R.id.btnSimpanVarian)
+        val btnBatal = tampilan.findViewById<MaterialButton>(R.id.btnBatalVarian)
 
-        val inputNama = buatInput(
-            "Nama bahan / varian",
-            varian?.nama.orEmpty(),
-            InputType.TYPE_CLASS_TEXT or
-                    InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-        )
+        val teksTombolSimpan = if (varian == null) "Simpan bahan" else "Simpan perubahan"
+        tvJudulDialog.text = if (varian == null) "Tambah bahan / varian" else "Edit bahan dan harga"
+        tvSubDialog.text = produkNama
+        btnSimpan.text = teksTombolSimpan
+        inputNama.setText(varian?.nama.orEmpty())
 
-        isi.addView(
-            inputNama,
-            LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(54)
+        val lebarDialog = (resources.displayMetrics.widthPixels * 0.92).toInt()
+        val lebarScroll = (lebarDialog - dp(40)).coerceAtLeast(dp(200))
+        val tinggiMaksScroll = (resources.displayMetrics.heightPixels * 0.52).toInt()
+
+        fun perbaruiTinggiScroll() {
+            val isiScroll = scroll.getChildAt(0) ?: return
+            isiScroll.measure(
+                View.MeasureSpec.makeMeasureSpec(lebarScroll, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
             )
-        )
-
-        val petunjuk = TextView(this).apply {
-            text =
-                "Masukkan rentang jumlah dan harga per pcs. " +
-                        "Batas maksimal pada tingkat terakhir boleh diisi atau dikosongkan. " +
-                        "Harga boleh dikosongkan jika perlu konfirmasi admin."
-            textSize = 12f
-            setTextColor(0xFF687386.toInt())
-            setPadding(0, dp(8), 0, dp(12))
+            val lp = scroll.layoutParams
+            lp.height = if (isiScroll.measuredHeight > tinggiMaksScroll) {
+                tinggiMaksScroll
+            } else {
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            }
+            scroll.layoutParams = lp
         }
-
-        isi.addView(petunjuk)
-
-        val wadahBaris = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-        }
-
-        isi.addView(wadahBaris)
 
         val daftarBaris = mutableListOf<BarisEditor>()
+        val inflater = LayoutInflater.from(this)
+
+        fun tampilkanGalat(pesan: String, fokus: EditText? = null) {
+            tvGalatDialog.text = pesan
+            tvGalatDialog.visibility = View.VISIBLE
+            if (fokus != null) {
+                fokus.error = pesan
+                fokus.requestFocus()
+            }
+        }
+
+        fun bersihkanGalat() {
+            tvGalatDialog.visibility = View.GONE
+            inputNama.error = null
+            daftarBaris.forEach {
+                it.min.error = null
+                it.max.error = null
+                it.harga.error = null
+            }
+        }
 
         fun tambahBaris(
             min: String = "",
             max: String = "",
             harga: String = ""
-        ) {
-            daftarBaris.add(
-                BarisEditor(
-                    buatInput("Min", min),
-                    buatInput("Maks", max),
-                    buatInput("Harga", harga)
-                )
+        ): BarisEditor {
+            val kartu = inflater.inflate(R.layout.item_editor_tingkat, wadahBaris, false)
+            val baris = BarisEditor(
+                root = kartu,
+                tvNomor = kartu.findViewById(R.id.tvNomorTingkat),
+                tvJudul = kartu.findViewById(R.id.tvJudulTingkat),
+                btnHapus = kartu.findViewById(R.id.btnHapusTingkat),
+                min = kartu.findViewById(R.id.edtTingkatMin),
+                max = kartu.findViewById(R.id.edtTingkatMax),
+                harga = kartu.findViewById(R.id.edtTingkatHarga)
             )
+            baris.min.setText(min)
+            baris.max.setText(max)
+            baris.harga.setText(harga)
+            daftarBaris.add(baris)
+            return baris
         }
 
         if (varian != null && varian.tingkat.isNotEmpty()) {
@@ -443,312 +459,249 @@ class BahanAdminActivity : AppCompatActivity() {
 
         fun gambarBaris() {
             wadahBaris.removeAllViews()
+            tvJumlahTingkat.text = "${daftarBaris.size}/10 tingkat"
+            btnTambahTingkat.isEnabled = !sedangProses && daftarBaris.size < 10
 
             daftarBaris.forEachIndexed { index, baris ->
-                val blok = LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL
-                    setPadding(0, dp(5), 0, dp(8))
-                }
-
-                val judul = TextView(this).apply {
-                    text = "Tingkat harga ${index + 1}"
-                    textSize = 13f
-                    setTypeface(typeface, Typeface.BOLD)
-                    setTextColor(0xFF1A1A1A.toInt())
-                }
-
-                blok.addView(judul)
-
-                val kolom = LinearLayout(this).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                }
-
-                baris.min.layoutParams =
-                    LinearLayout.LayoutParams(0, dp(50), 0.8f)
-                        .apply { marginEnd = dp(4) }
-
-                baris.max.layoutParams =
-                    LinearLayout.LayoutParams(0, dp(50), 0.8f)
-                        .apply { marginEnd = dp(4) }
-
-                baris.harga.layoutParams =
-                    LinearLayout.LayoutParams(0, dp(50), 1.2f)
-
-                kolom.addView(baris.min)
-                kolom.addView(baris.max)
-                kolom.addView(baris.harga)
-
-                blok.addView(kolom)
+                baris.tvNomor.text = "${index + 1}"
+                baris.tvJudul.text = "Tingkat harga ${index + 1}"
 
                 if (daftarBaris.size > 1) {
-                    val tombolHapus = MaterialButton(
-                        this,
-                        null,
-                        com.google.android.material.R.attr.materialButtonOutlinedStyle
-                    ).apply {
-                        text = "Hapus tingkat ini"
-                        textSize = 11f
-                        setTextColor(merah)
-                        strokeColor = ColorStateList.valueOf(merah)
-
-                        setOnClickListener {
-                            daftarBaris.removeAt(index)
-                            gambarBaris()
-                        }
+                    baris.btnHapus.visibility = View.VISIBLE
+                    baris.btnHapus.setOnClickListener {
+                        if (sedangProses || daftarBaris.size <= 1) return@setOnClickListener
+                        bersihkanGalat()
+                        daftarBaris.remove(baris)
+                        gambarBaris()
                     }
-
-                    blok.addView(tombolHapus)
+                } else {
+                    baris.btnHapus.visibility = View.GONE
+                    baris.btnHapus.setOnClickListener(null)
                 }
 
-                wadahBaris.addView(blok)
+                // Pastikan kartu terlepas dari parent lama sebelum dipasang kembali.
+                (baris.root.parent as? ViewGroup)?.removeView(baris.root)
+                wadahBaris.addView(baris.root)
             }
+
+            perbaruiTinggiScroll()
         }
 
         gambarBaris()
 
-        val tombolTambah = MaterialButton(
-            this,
-            null,
-            com.google.android.material.R.attr.materialButtonOutlinedStyle
-        ).apply {
-            text = "+ Tambah tingkat harga"
-            setTextColor(biru)
-            strokeColor = ColorStateList.valueOf(biru)
+        btnTambahTingkat.setOnClickListener {
+            if (sedangProses) return@setOnClickListener
+            bersihkanGalat()
 
-            setOnClickListener {
-                if (daftarBaris.size >= 10) {
-                    dialogInfo(
-                        "Batas tingkat harga",
-                        "Maksimal 10 tingkat harga."
-                    )
-                    return@setOnClickListener
-                }
+            if (daftarBaris.size >= 10) {
+                tampilkanGalat("Maksimal 10 tingkat harga.")
+                return@setOnClickListener
+            }
 
-                val maxSebelumnya =
-                    daftarBaris.lastOrNull()
-                        ?.max?.text?.toString()
-                        ?.trim()?.toIntOrNull()
+            val terakhir = daftarBaris.lastOrNull()
+            val minSebelumnya = terakhir?.min?.text?.toString()?.trim()?.toIntOrNull()
+            val teksMax = terakhir?.max?.text?.toString()?.trim().orEmpty()
+            val maxSebelumnya = teksMax.toIntOrNull()
 
-                if (maxSebelumnya == null) {
-                    dialogInfo(
-                        "Batas maksimal belum diisi",
-                        "Isi batas maksimal pada tingkat sebelumnya sebelum menambah tingkat baru."
-                    )
-                    return@setOnClickListener
-                }
+            if (teksMax.isEmpty()) {
+                tampilkanGalat(
+                    "Isi batas maksimal pada tingkat sebelumnya sebelum menambah tingkat baru.",
+                    terakhir?.max
+                )
+                return@setOnClickListener
+            }
 
-                if (maxSebelumnya == Int.MAX_VALUE) {
-                    dialogInfo(
-                        "Batas maksimal tidak valid",
-                        "Batas maksimal terlalu besar untuk menambahkan tingkat baru."
-                    )
-                    return@setOnClickListener
-                }
+            if (maxSebelumnya == null || maxSebelumnya == Int.MAX_VALUE) {
+                tampilkanGalat(
+                    "Batas maksimal terlalu besar untuk menambahkan tingkat baru.",
+                    terakhir?.max
+                )
+                return@setOnClickListener
+            }
 
-                tambahBaris(min = (maxSebelumnya + 1).toString())
-                gambarBaris()
+            if (minSebelumnya != null && maxSebelumnya < minSebelumnya) {
+                tampilkanGalat(
+                    "Batas maksimal pada tingkat sebelumnya tidak boleh lebih kecil dari minimal.",
+                    terakhir?.max
+                )
+                return@setOnClickListener
+            }
+
+            val barisBaru = tambahBaris(min = (maxSebelumnya + 1).toString())
+            gambarBaris()
+            scroll.post {
+                scroll.fullScroll(View.FOCUS_DOWN)
+                barisBaru.max.requestFocus()
             }
         }
 
-        isi.addView(tombolTambah)
-
-        val scroll = ScrollView(this).apply {
-            addView(isi)
-        }
-
         val dialog = AlertDialog.Builder(this)
-            .setTitle(
-                if (varian == null) {
-                    "Tambah bahan"
-                } else {
-                    "Edit bahan dan harga"
-                }
-            )
-            .setView(scroll)
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Simpan", null)
+            .setView(tampilan)
             .create()
 
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener {
-                    if (sedangProses) return@setOnClickListener
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.setCanceledOnTouchOutside(false)
 
-                    val nama = inputNama.text.toString().trim()
+        fun setStatusProses(proses: Boolean) {
+            sedangProses = proses
+            dialog.setCancelable(!proses)
+            btnSimpan.isEnabled = !proses
+            btnSimpan.text = if (proses) "Menyimpan..." else teksTombolSimpan
+            btnBatal.isEnabled = !proses
+            btnTutup.isEnabled = !proses
+            btnTambahTingkat.isEnabled = !proses && daftarBaris.size < 10
+        }
 
-                    if (nama.isBlank()) {
-                        inputNama.error = "Nama bahan wajib diisi"
-                        return@setOnClickListener
-                    }
+        btnTutup.setOnClickListener {
+            if (!sedangProses) dialog.dismiss()
+        }
+        btnBatal.setOnClickListener {
+            if (!sedangProses) dialog.dismiss()
+        }
 
-                    if (daftarBaris.isEmpty()) {
-                        dialogInfo(
-                            "Data belum lengkap",
-                            "Tambahkan minimal satu tingkat harga."
-                        )
-                        return@setOnClickListener
-                    }
+        btnSimpan.setOnClickListener {
+            if (sedangProses) return@setOnClickListener
+            bersihkanGalat()
 
-                    val tingkatRequest =
-                        mutableListOf<TingkatHargaRequest>()
+            val nama = inputNama.text.toString().trim()
+            if (nama.isBlank()) {
+                tampilkanGalat("Nama bahan wajib diisi.", inputNama)
+                return@setOnClickListener
+            }
 
-                    for ((index, baris) in daftarBaris.withIndex()) {
-                        val min = baris.min.text.toString()
-                            .trim().toIntOrNull()
+            if (daftarBaris.isEmpty()) {
+                tampilkanGalat("Tambahkan minimal satu tingkat harga.")
+                return@setOnClickListener
+            }
 
-                        val teksMax = baris.max.text.toString().trim()
-                        val max = teksMax.toIntOrNull()
+            val tingkatRequest = mutableListOf<TingkatHargaRequest>()
 
-                        val teksHarga =
-                            baris.harga.text.toString().trim()
-                        val harga = teksHarga.toLongOrNull()
+            for ((index, baris) in daftarBaris.withIndex()) {
+                val min = baris.min.text.toString().trim().toIntOrNull()
+                val teksMax = baris.max.text.toString().trim()
+                val max = teksMax.toIntOrNull()
+                val teksHarga = baris.harga.text.toString().trim()
+                val harga = teksHarga.toLongOrNull()
 
-                        if (min == null || min <= 0) {
-                            baris.min.error =
-                                "Jumlah minimal harus lebih dari 0"
-                            return@setOnClickListener
-                        }
-
-                        if (
-                            teksMax.isNotEmpty() &&
-                            (max == null || max < min)
-                        ) {
-                            baris.max.error =
-                                "Batas maksimal tidak valid"
-                            return@setOnClickListener
-                        }
-
-                        if (
-                            teksHarga.isNotEmpty() &&
-                            (harga == null || harga <= 0L)
-                        ) {
-                            baris.harga.error =
-                                "Harga harus lebih dari 0"
-                            return@setOnClickListener
-                        }
-
-                        val terakhir =
-                            index == daftarBaris.lastIndex
-
-                        if (!terakhir && max == null) {
-                            baris.max.error =
-                                "Isi batas maksimal tingkat ini"
-                            return@setOnClickListener
-                        }
-
-                        // Batas maksimal tingkat terakhir boleh diisi
-                        // maupun dikosongkan.
-
-                        if (index > 0) {
-                            val maxLama =
-                                tingkatRequest[index - 1].max
-
-                            if (
-                                maxLama == null ||
-                                maxLama == Int.MAX_VALUE ||
-                                min != maxLama + 1
-                            ) {
-                                baris.min.error =
-                                    "Rentang harus berurutan tanpa celah atau tumpang tindih"
-                                return@setOnClickListener
-                            }
-                        }
-
-                        tingkatRequest.add(
-                            TingkatHargaRequest(
-                                min = min,
-                                max = max,
-                                harga = harga
-                            )
-                        )
-                    }
-
-                    val request = SimpanVarianRequest(
-                        nama = nama,
-                        tingkat = tingkatRequest
+                if (min == null || min <= 0) {
+                    tampilkanGalat(
+                        "Jumlah minimal pada tingkat ${index + 1} harus lebih dari 0.",
+                        baris.min
                     )
+                    return@setOnClickListener
+                }
 
-                    sedangProses = true
+                if (teksMax.isNotEmpty() && (max == null || max < min)) {
+                    tampilkanGalat(
+                        "Batas maksimal pada tingkat ${index + 1} tidak valid.",
+                        baris.max
+                    )
+                    return@setOnClickListener
+                }
 
-                    dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                        .isEnabled = false
+                if (teksHarga.isNotEmpty() && (harga == null || harga <= 0L)) {
+                    tampilkanGalat(
+                        "Harga pada tingkat ${index + 1} harus lebih dari 0.",
+                        baris.harga
+                    )
+                    return@setOnClickListener
+                }
 
-                    dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-                        .isEnabled = false
+                val terakhir = index == daftarBaris.lastIndex
+                if (!terakhir && max == null) {
+                    tampilkanGalat(
+                        "Isi batas maksimal pada tingkat ${index + 1}.",
+                        baris.max
+                    )
+                    return@setOnClickListener
+                }
 
-                    lifecycleScope.launch {
-                        val hasil = if (varian == null) {
-                            AdminVarianRepository.tambah(
-                                produkId,
-                                request
-                            )
-                        } else {
-                            AdminVarianRepository.ubah(
-                                varian.id,
-                                request
-                            )
-                        }
-
-                        sedangProses = false
-
-                        when (hasil) {
-                            is HasilAdminApi.Berhasil -> {
-                                dialog.dismiss()
-
-                                Toast.makeText(
-                                    this@BahanAdminActivity,
-                                    if (varian == null) {
-                                        "Bahan berhasil ditambahkan"
-                                    } else {
-                                        "Bahan dan harga berhasil diperbarui"
-                                    },
-                                    Toast.LENGTH_SHORT
-                                ).show()
-
-                                muat()
-                            }
-
-                            HasilAdminApi.SesiBerakhir -> {
-                                dialog.dismiss()
-                                sesiBerakhir()
-                            }
-
-                            is HasilAdminApi.Ditolak -> {
-                                dialog.getButton(
-                                    AlertDialog.BUTTON_POSITIVE
-                                ).isEnabled = true
-
-                                dialog.getButton(
-                                    AlertDialog.BUTTON_NEGATIVE
-                                ).isEnabled = true
-
-                                dialogInfo(
-                                    "Tidak dapat menyimpan",
-                                    hasil.pesan
-                                )
-                            }
-
-                            HasilAdminApi.TidakTerhubung -> {
-                                dialog.getButton(
-                                    AlertDialog.BUTTON_POSITIVE
-                                ).isEnabled = true
-
-                                dialog.getButton(
-                                    AlertDialog.BUTTON_NEGATIVE
-                                ).isEnabled = true
-
-                                dialogInfo(
-                                    "Server tidak terjangkau",
-                                    "Data belum berhasil disimpan. Periksa koneksi server lalu coba lagi."
-                                )
-                            }
-                        }
+                if (index > 0) {
+                    val maxLama = tingkatRequest[index - 1].max
+                    if (maxLama == null || maxLama == Int.MAX_VALUE || min != maxLama + 1) {
+                        tampilkanGalat(
+                            "Rentang tingkat ${index + 1} harus berurutan tanpa celah atau tumpang tindih.",
+                            baris.min
+                        )
+                        return@setOnClickListener
                     }
                 }
+
+                tingkatRequest.add(
+                    TingkatHargaRequest(
+                        min = min,
+                        max = max,
+                        harga = harga
+                    )
+                )
+            }
+
+            val request = SimpanVarianRequest(
+                nama = nama,
+                tingkat = tingkatRequest
+            )
+
+            setStatusProses(true)
+
+            lifecycleScope.launch {
+                val hasil = if (varian == null) {
+                    AdminVarianRepository.tambah(produkId, request)
+                } else {
+                    AdminVarianRepository.ubah(varian.id, request)
+                }
+
+                if (isFinishing || isDestroyed) {
+                    sedangProses = false
+                    return@launch
+                }
+
+                when (hasil) {
+                    is HasilAdminApi.Berhasil -> {
+                        setStatusProses(false)
+                        dialog.dismiss()
+                        Toast.makeText(
+                            this@BahanAdminActivity,
+                            if (varian == null) {
+                                "Bahan berhasil ditambahkan"
+                            } else {
+                                "Bahan dan harga berhasil diperbarui"
+                            },
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        muat()
+                    }
+
+                    HasilAdminApi.SesiBerakhir -> {
+                        setStatusProses(false)
+                        dialog.dismiss()
+                        sesiBerakhir()
+                    }
+
+                    is HasilAdminApi.Ditolak -> {
+                        setStatusProses(false)
+                        tampilkanGalat(hasil.pesan)
+                    }
+
+                    HasilAdminApi.TidakTerhubung -> {
+                        setStatusProses(false)
+                        tampilkanGalat(
+                            "Server tidak terjangkau. Data belum berhasil disimpan, periksa koneksi lalu coba lagi."
+                        )
+                    }
+                }
+            }
         }
 
         dialog.show()
+        dialog.window?.apply {
+            clearFlags(
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM
+            )
+            @Suppress("DEPRECATION")
+            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+            setLayout(lebarDialog, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
     }
 
     // AKTIF / NONAKTIF

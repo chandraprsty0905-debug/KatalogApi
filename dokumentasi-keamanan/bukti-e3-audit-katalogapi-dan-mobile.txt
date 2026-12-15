@@ -1,0 +1,40 @@
+﻿=== BUKTI AUDIT STATIS E3 & MOBILE/BACKEND (KONDISI B TERBARU) ===
+Waktu: 2026-12-15 21:21:33
+Cakupan: KatalogApi (Laravel) + KatalogPoints (Android)
+
+--- 1. File Sensitif / Konfigurasi Khusus ---
+Jumlah ditemukan: 1
+- ./KatalogPoints/KatalogPoints/app/google-services.json (Catatan: google-services.json adalah konfigurasi klien Firebase Android, bukan Service Account private key)
+
+--- 2. Pemindaian Pola Secret / API Key (Disensor 4 Karakter Pertama) ---
+Jumlah temuan: 1
+- ./KatalogPoints/KatalogPoints/app/google-services.json:18 [Google/Firebase API Key] -> AIza************
+
+--- 3. Pemindaian Kriptografi Lemah (MD5/SHA-1/AES-ECB) ---
+Jumlah temuan: 0
+
+--- 4. Pemindaian Komponen WebView ---
+Jumlah temuan: 0
+
+--- 5. Pemindaian Komponen Exported (AndroidManifest.xml) ---
+Jumlah atribut exported ditemukan: 12
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:19 -> android:exported="true">
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:28 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:31 -> android:exported="false"
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:36 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:39 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:43 -> android:exported="false"
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:48 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:51 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:54 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:57 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:60 -> android:exported="false" />
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:66 -> android:exported="false"
+
+--- 6. Verifikasi Hardening Mobile Kondisi B ---
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:7 -> android:allowBackup="false"
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:12 -> android:networkSecurityConfig="@xml/network_security_config"
+- ./KatalogPoints/KatalogPoints/app/src/main/AndroidManifest.xml:15 -> android:usesCleartextTraffic="false"
+- ./KatalogPoints/KatalogPoints/app/build.gradle.kts:25 -> enable = true
+- ./KatalogPoints/KatalogPoints/app/src/main/res/xml/network_security_config.xml:4 -> <base-config cleartextTrafficPermitted="false">
+- ./KatalogPoints/KatalogPoints/app/src/main/res/xml/network_security_config.xml:11 -> <domain-config cleartextTrafficPermitted="true">

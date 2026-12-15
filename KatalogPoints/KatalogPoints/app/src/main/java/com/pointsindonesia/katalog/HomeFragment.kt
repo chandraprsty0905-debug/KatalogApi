@@ -1,6 +1,11 @@
 package com.pointsindonesia.katalog
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -19,7 +24,9 @@ import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
 import com.google.android.material.button.MaterialButton
 import com.pointsindonesia.katalog.data.KatalogRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class HomeFragment : Fragment() {
 
@@ -57,6 +64,7 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        siapkanHeader(view)
         buatChipKategori(view)
         siapkanBanner(view)
         siapkanKlien(view)
@@ -249,5 +257,99 @@ class HomeFragment : Fragment() {
             lp.marginEnd = (10 * d).toInt()
             wadah.addView(chip, lp)
         }
+    }
+
+    // ===== Header buram =====
+    private fun siapkanHeader(view: View) {
+        val imgHeader = view.findViewById<ImageView>(R.id.imgHeaderHome)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val radius = 6f * resources.displayMetrics.density
+            imgHeader.setRenderEffect(
+                RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)
+            )
+        } else {
+            val appContext = requireContext().applicationContext
+            viewLifecycleOwner.lifecycleScope.launch {
+                val bitmapBlur = withContext(Dispatchers.Default) {
+                    buatBitmapHeaderBlur(appContext)
+                }
+                if (bitmapBlur != null) {
+                    imgHeader.setImageBitmap(bitmapBlur)
+                }
+            }
+        }
+    }
+
+    private fun buatBitmapHeaderBlur(context: android.content.Context): Bitmap? {
+        val opsi = BitmapFactory.Options().apply {
+            inSampleSize = 4
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        val sumber = BitmapFactory.decodeResource(context.resources, R.drawable.gambarheader, opsi)
+            ?: return null
+
+        val w = sumber.width
+        val h = sumber.height
+        val src = IntArray(w * h)
+        val tmp = IntArray(w * h)
+        sumber.getPixels(src, 0, w, 0, 0, w, h)
+        sumber.recycle()
+
+        val r = 4
+        val div = r * 2 + 1
+        repeat(2) {
+            for (y in 0 until h) {
+                val row = y * w
+                var sumR = 0
+                var sumG = 0
+                var sumB = 0
+                for (i in -r..r) {
+                    val p = src[row + i.coerceIn(0, w - 1)]
+                    sumR += (p ushr 16) and 0xFF
+                    sumG += (p ushr 8) and 0xFF
+                    sumB += p and 0xFF
+                }
+                for (x in 0 until w) {
+                    tmp[row + x] = (0xFF shl 24) or
+                        ((sumR / div) shl 16) or
+                        ((sumG / div) shl 8) or
+                        (sumB / div)
+                    if (x + 1 < w) {
+                        val pAdd = src[row + (x + r + 1).coerceAtMost(w - 1)]
+                        val pSub = src[row + (x - r).coerceAtLeast(0)]
+                        sumR += ((pAdd ushr 16) and 0xFF) - ((pSub ushr 16) and 0xFF)
+                        sumG += ((pAdd ushr 8) and 0xFF) - ((pSub ushr 8) and 0xFF)
+                        sumB += (pAdd and 0xFF) - (pSub and 0xFF)
+                    }
+                }
+            }
+
+            for (x in 0 until w) {
+                var sumR = 0
+                var sumG = 0
+                var sumB = 0
+                for (i in -r..r) {
+                    val p = tmp[i.coerceIn(0, h - 1) * w + x]
+                    sumR += (p ushr 16) and 0xFF
+                    sumG += (p ushr 8) and 0xFF
+                    sumB += p and 0xFF
+                }
+                for (y in 0 until h) {
+                    src[y * w + x] = (0xFF shl 24) or
+                        ((sumR / div) shl 16) or
+                        ((sumG / div) shl 8) or
+                        (sumB / div)
+                    if (y + 1 < h) {
+                        val pAdd = tmp[(y + r + 1).coerceAtMost(h - 1) * w + x]
+                        val pSub = tmp[(y - r).coerceAtLeast(0) * w + x]
+                        sumR += ((pAdd ushr 16) and 0xFF) - ((pSub ushr 16) and 0xFF)
+                        sumG += ((pAdd ushr 8) and 0xFF) - ((pSub ushr 8) and 0xFF)
+                        sumB += (pAdd and 0xFF) - (pSub and 0xFF)
+                    }
+                }
+            }
+        }
+
+        return Bitmap.createBitmap(src, w, h, Bitmap.Config.ARGB_8888)
     }
 }

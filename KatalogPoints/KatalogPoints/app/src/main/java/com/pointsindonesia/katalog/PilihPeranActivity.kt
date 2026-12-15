@@ -11,13 +11,19 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-// Layar pilihan masuk: sebagai tamu atau sebagai admin
+// Layar pilihan peran. Dibuka dari tautan "Masuk sebagai Admin" di halaman Profil
 class PilihPeranActivity : AppCompatActivity() {
 
     companion object {
-        // Dipakai setelah Keluar: menghapus semua layar sebelumnya
+        // Dibuka dari halaman Profil
+        fun buka(context: Context) {
+            context.startActivity(Intent(context, PilihPeranActivity::class.java))
+        }
+
+        // Kembali ke mode tamu (Beranda), dipakai setelah Keluar atau saat sesi admin berakhir.
+        // Namanya dipertahankan supaya layar admin lain tidak perlu diubah
         fun bukaBaru(context: Context) {
-            val i = Intent(context, PilihPeranActivity::class.java)
+            val i = Intent(context, MainActivity::class.java)
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             context.startActivity(i)
         }
@@ -43,10 +49,9 @@ class PilihPeranActivity : AppCompatActivity() {
             insets
         }
 
-        findViewById<View>(R.id.btnPeranTamu).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-        }
+        // Tamu: tutup layar ini, kembali ke halaman Profil
+        findViewById<View>(R.id.btnPeranTamu).setOnClickListener { finish() }
+
         findViewById<View>(R.id.btnPeranAdmin).setOnClickListener {
             LoginAdminActivity.buka(this)
         }

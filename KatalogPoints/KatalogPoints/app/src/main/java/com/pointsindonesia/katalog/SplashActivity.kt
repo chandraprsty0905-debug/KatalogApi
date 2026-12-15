@@ -7,7 +7,6 @@ import android.os.Looper
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import com.pointsindonesia.katalog.data.AdminSesi
 
 class SplashActivity : AppCompatActivity() {
 
@@ -30,14 +29,9 @@ class SplashActivity : AppCompatActivity() {
             .setDuration(900)
             .start()
 
-        // Sesi admin masih aktif: langsung ke Beranda. Selain itu: layar Pilih Peran
+        // Selalu masuk ke Beranda. Mode admin ditentukan di halaman Profil dari sesi yang tersimpan
         Handler(Looper.getMainLooper()).postDelayed({
-            val tujuan = if (AdminSesi.sesiAdminAktif(this)) {
-                MainActivity::class.java
-            } else {
-                PilihPeranActivity::class.java
-            }
-            startActivity(Intent(this, tujuan))
+            startActivity(Intent(this, MainActivity::class.java))
             finish() // supaya tombol back tidak kembali ke splash
         }, DURASI_SPLASH)
     }

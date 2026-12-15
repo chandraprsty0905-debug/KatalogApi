@@ -55,14 +55,15 @@ class ProfilFragment : Fragment() {
         } else {
             bagianAdmin.visibility = View.GONE
             tombolMasuk.visibility = View.VISIBLE
-            tombolMasuk.setOnClickListener { LoginAdminActivity.buka(requireContext()) }
+            // Membuka pilihan peran: lanjut sebagai tamu, atau masuk sebagai admin
+            tombolMasuk.setOnClickListener { PilihPeranActivity.buka(requireContext()) }
         }
     }
 
     private fun dialogKeluar() {
         AlertDialog.Builder(requireContext())
             .setTitle("Keluar dari mode admin?")
-            .setMessage("Kamu akan kembali ke layar pilihan masuk.")
+            .setMessage("Kamu akan kembali sebagai tamu.")
             .setPositiveButton("Keluar") { _, _ ->
                 AdminSesi.keluar(requireContext())
                 PilihPeranActivity.bukaBaru(requireContext())

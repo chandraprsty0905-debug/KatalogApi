@@ -125,6 +125,17 @@ class AdminFirebase
 
     private function tolak(string $pesan, int $status, string $kode): Response
     {
+        if (in_array($status, [401, 403], true)) {
+            $req = request();
+            Log::warning('Akses admin ditolak', [
+                'status' => $status,
+                'kode' => $kode,
+                'method' => $req?->method(),
+                'path' => $req?->path(),
+                'ip' => $req?->ip(),
+            ]);
+        }
+
         return response()->json(
             ['status' => 'error', 'pesan' => $pesan, 'kode' => $kode],
             $status,

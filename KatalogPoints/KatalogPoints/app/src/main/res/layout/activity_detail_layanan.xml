@@ -119,27 +119,9 @@
         android:paddingBottom="12dp">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPricelist"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginRight="6dp"
-            android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Pricelist Lengkap"
-            android:textColor="@color/points_blue"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="26dp"
-            app:strokeColor="@color/points_blue" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPesanSekarang"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginLeft="6dp"
-            android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Pesan Sekarang"

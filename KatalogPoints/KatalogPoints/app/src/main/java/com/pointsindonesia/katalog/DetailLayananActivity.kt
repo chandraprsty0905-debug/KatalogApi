@@ -3,7 +3,6 @@ package com.pointsindonesia.katalog
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +11,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -86,25 +84,12 @@ class DetailLayananActivity : AppCompatActivity() {
         }
     }
 
-    // ===== Header dan tombol pricelist =====
+    // ===== Header =====
     private fun tampilkanKategori(k: Kategori) {
         findViewById<TextView>(R.id.tvDetailJudul).text = k.nama
         findViewById<TextView>(R.id.tvDetailDeskripsi).text = k.deskripsi
         Glide.with(this).load(k.gambarUrl).centerCrop()
             .into(findViewById<ImageView>(R.id.imgDetail))
-
-        val btnPricelist = findViewById<MaterialButton>(R.id.btnPricelist)
-        if (k.pricelistUrl.isBlank()) {
-            btnPricelist.visibility = View.GONE
-        } else {
-            btnPricelist.setOnClickListener {
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(k.pricelistUrl)))
-                } catch (e: Exception) {
-                    Toast.makeText(this, "Tidak bisa membuka pricelist", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
     }
 
     // ===== Kartu produk =====
