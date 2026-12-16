@@ -26,17 +26,17 @@ Route::get('/profil', [KontenController::class, 'profil']);
 
 // ===== Pesanan =====
 Route::post('/pesanan', [PesananController::class, 'simpan'])
-    ->middleware('throttle:20,1');
+    ->middleware('throttle:20,1,buat_pesanan');
 
 Route::get('/pesanan/{kode}', [PesananController::class, 'tampil'])
     ->where('kode', 'PI-[0-9]{8}-[A-Za-z0-9]{6}')
-    ->middleware('throttle:15,1');
+    ->middleware('throttle:15,1,lacak_pesanan');
 
 Route::get('/riwayat-pesanan', [PesananController::class, 'riwayat'])
-    ->middleware('throttle:15,1');
+    ->middleware('throttle:15,1,riwayat_pesanan');
 
 // ===== Admin (butuh token Firebase) =====
-Route::middleware(['throttle:60,1', 'admin.firebase'])
+Route::middleware(['throttle:60,1,admin', 'admin.firebase'])
     ->prefix('admin')
     ->group(function () {
 
